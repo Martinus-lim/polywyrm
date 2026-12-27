@@ -6,8 +6,8 @@
   ],
   "orientation": "any",
   "multiplayer": false,
-  "summary": "The two choices now say in plain words what will happen: whether your fire grows or drops, who goes down, and how far the enemy comes.",
+  "summary": "A red heart now marks the health number above each enemy and wall, so it is easy to tell apart from the distance.",
   "description": "Guide a bone dragon across a crumbling bridge with one button. Tap to attach a shape card to your tail, hold to breathe the matching cards at its tip as fire: combo x tail length. A longer tail hits harder, but every step lets enemies and the collapse come closer. Turn-based, no timer. When you lose, it shows the move where the stage was still winnable and lets you resume there. Ten stages, three abilities, four languages. Pixel art, lettering and sound are all made in code.",
   "serveDir": "/game",
-  "requestedAt": "2026-12-27T11:59:09Z"
+  "requestedAt": "2026-12-27T13:27:31Z"
 }
