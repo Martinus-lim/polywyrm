@@ -1,0 +1,13 @@
+{
+  "device": "pc",
+  "genres": [
+    "card-board",
+    "strategy"
+  ],
+  "orientation": "any",
+  "multiplayer": false,
+  "summary": "First release: ten stages, one button, and a tail that makes you stronger and slower",
+  "description": "Guide a bone dragon across a crumbling bridge with one button. Tap to attach a shape card to your tail, hold to breathe the matching cards at its tip as fire: combo x tail length. A longer tail hits harder, but every step lets enemies and the collapse come closer. Turn-based, no timer. When you lose, it shows the move where the stage was still winnable and lets you resume there. Ten stages, three abilities, four languages. Pixel art, lettering and sound are all made in code.",
+  "serveDir": "/game",
+  "requestedAt": "2026-12-27T09:25:47Z"
+}
