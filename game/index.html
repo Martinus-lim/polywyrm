@@ -1406,10 +1406,12 @@ const EASE = n => (typeof Ease[n] === 'function' ? Ease[n] : Ease.outCubic);
    g* = 그 행동을 해야 넘어가는 안내(왜 그런지까지 말한다) · h* = 요령 띠(Sim.hint 가 고른다) · n* = 새 요소 소개 · f* = 실패 이유 */
 var STRINGS = {
   ko: {
-    fireThen: '붙이면 불 {p} ({r}×{l})', fireNow: '지금 불 {p} ({r}×{l})', fireTag: '불 {n}', cardNow: '지금', cardNext: '그다음', stripTip: '위 띠 = 곧 올 적. 막대가 적에 닿으면 이번 걸음에 나온다.', gapBand: '꼬리 뒤 남은 길 {n}칸',
+    /* 두 칸의 글: 윗줄 = 불이 어떻게 되나, 아랫줄 = 그 사이 무슨 일이 생기나 */
+    fireUp: '불이 세진다 {a} → {b}', fireDown: '불이 약해진다 {a} → {b}', fireSame: '불 세기 그대로 {b}', formula: '콤보 {r} × 꼬리 {l}', fireKill: '앞의 적을 쓰러뜨린다', fireKills: '적 {n}마리를 쓰러뜨린다', fireWall: '앞의 벽을 부순다', fireHurt: '상대 체력 {a} → {b}', stepNext: '다음 적이 {m}칸 다가온다', stepStay: '적은 제자리다', stepPush: '적이 {m}칸 밀려난다', stepNew: '새 적이 나타난다', stepRoad: '뒤쪽 길이 {m}칸 무너진다', stepCalm: '다가오는 적이 없다', stepWin: '관문에 도착한다',
+    fireTag: '불 {n}', cardNow: '지금', cardNext: '그다음', stripTip: '위 띠 = 곧 올 적. 막대가 적에 닿으면 이번 걸음에 나온다.', gapBand: '꼬리 뒤 남은 길 {n}칸',
     title: 'POLYWYRM', sub: '꼬리의 무게', start: '시작', cont: '이어 하기', stages: '스테이지', settings: '설정', back: '뒤로', close: '닫기',
     navHint: '톡 = 다음   꾹 = 선택', pressAny: '버튼을 누르면 시작', soundOff: '소리를 켜려면 아무 키나 누르세요',
-    tap: '톡', hold: '꾹', tapDo: '붙이기', holdFire: '불', holdRun: '달리기', step: '한 걸음 {n}박', full: '가득',
+    tap: '톡', hold: '꾹', tapDo: '꼬리에 붙이기', holdFire: '불 뿜기', holdRun: '달리기', full: '꼬리가 가득 찼다',
     score: '점수', gapLeft: '뒤 {n}칸', stage: '스테이지 {n}',
     s1: '첫 숨', s2: '무너지는 길', s3: '적 떼', s4: '질주자', s5: '거인', s6: '문양을 단 적', s7: '별 카드', s8: '잿더미 카드', s9: '화살', s10: '문지기',
     n1: '오른쪽 끝 관문까지 가면 성공. 톡 = 카드를 꼬리에 붙이기, 꾹 = 불 뿜기. 어느 쪽이든 한 칸 나아간다.', n2: '길이 뒤에서 무너지고 적이 걸어온다. 꼬리가 길 때와 짧을 때 적이 몇 칸 오는지 견주어 보자.',
@@ -1422,7 +1424,7 @@ var STRINGS = {
     g1e: '다음 벽은 6. 톡으로 꼬리를 기르자.', g1f: '톡. 꼬리가 길수록 불이 세진다.',
     g1g: '톡! 콤보 2 × 꼬리 3 = 불 6.', g1h: '꾹! 벽 6이 부서진다. 남은 꼬리는 그대로 남는다.',
     g2a: '톡! 꼬리가 {t}칸이 되면 적이 얼마나 다가올까?', g2b: '꼬리 {l}칸은 무거워 한 걸음 {b}박: 적이 {n}칸이나 왔다. 대신 불은 {p}! 꾹!',
-    g2c: '꼬리 {l}칸은 가벼워 한 걸음 {b}박: 적이 {n}칸만 왔다. 꾹으로 달려라!', cmpTail: '꼬리 {l}칸', cmpVal: '{b}박, 적 {n}칸', stepFoe: '{n}박, 적 {m}칸 다가옴', toGate: '관문까지 {n}칸',
+    g2c: '꼬리 {l}칸은 가벼워 한 걸음 {b}박: 적이 {n}칸만 왔다. 꾹으로 달려라!', cmpTail: '꼬리 {l}칸', cmpVal: '{b}박, 적 {n}칸', stepFoe: '적이 {m}칸 다가온다', toGate: '관문까지 {n}칸',
     hTap: '꾹하면 물린다. 톡!', perkHow: '능력은 스테이지 선택에서 고른다.', autoPerk: '새 능력 장착: {name}.',
     hGrow: '적이 {n}칸 앞(체력 {p}). 지금부터 톡으로 꼬리를 기르자.', hKill: '지금 꾹! 끝까지 뿜으면 앞의 적이 쓰러진다.', hRun: '적이 {n}칸 앞, 아직 멀다. 꾹으로 달려라.',
     hLight: '적이 {n}칸 앞, 아직 멀다. 꾹으로 꼬리를 털어 가볍게.', hFull: '꼬리가 가득 찼다. 꾹!', hShed: '톡하면 꼬리 끝이 떨어진다. 꾹으로 줄여라.',
@@ -1434,16 +1436,18 @@ var STRINGS = {
     p1: '긴 숨', p1d: '불이 2칸 더 멀리 닿는다.', p2: '선견', p2d: '다음 카드가 한 장 더 보인다.', p3: '허물', p3d: '한 판에 한 번, 물리는 순간 꼬리를 버리고 적을 4칸 밀어낸다.',
     pause: '일시정지', resume: '계속', restart: '처음부터', lang: '언어', sfx: '효과음', bgm: '배경음', shake: '흔들림 줄이기', flash: '번쩍임 줄이기', on: '켬', off: '끔', tutAgain: '튜토리얼 다시',
     hGrowWall: '벽이 {n}칸 앞(체력 {p}). 톡으로 꼬리를 기르자.', hWall: '지금 꾹! 끝까지 뿜으면 앞의 벽이 부서진다.', hGate: '관문이 바로 앞이다. 꾹!', hRunClear: '길에 적이 없다. 꾹으로 달려라. 누르고 있으면 계속 달린다.', hLightClear: '길에 적이 없다. 꾹으로 꼬리를 털어 가볍게.',
-    solo: '이제 혼자서! 적이 {n}칸 앞까지 오면 톡으로 기르기 시작하자.', nearFoe: '맨 앞 적 {n}칸 앞', noFoe: '길에 적 없음', dist: '{n}칸', cells: '{n}칸', dieBite: '물린다', dieFall: '떨어진다', fireClang: '튕긴다: 문양이 다르다', fireMiss: '불 {p}: 닿는 적 없음', fireAsh: '잿더미: 불 0', shed: '허물: 꼬리를 버린다',
+    solo: '이제 혼자서! 적이 {n}칸 앞까지 오면 톡으로 기르기 시작하자.', nearFoe: '맨 앞 적 {n}칸 앞', noFoe: '길에 적 없음', dist: '{n}칸', cells: '{n}칸', dieBite: '적에게 물린다', dieFall: '길에서 떨어진다', fireClang: '문양이 달라 튕긴다', fireMiss: '불이 적에게 안 닿는다', fireAsh: '재만 털어 낸다: 불 0', shed: '허물: 꼬리를 버린다',
     clangTag: '튕김', forkAt: '{n}수 전이 갈림길이었다', forkSafe: '{n}수 전에는 깰 수 있었다', forkTap: '그때 톡으로 길렀어야 했다', forkFire: '그때 꾹으로 뿜었어야 했다', forkRun: '그때 꾹으로 달렸어야 했다', forkNote: '그 자리부터 이어 할 수 있다. 돌아가면 별은 1개까지.', toFork: '갈림길로',
     markTap: '여기가 갈림길! 이번에는 톡으로 기르자.', markFire: '여기가 갈림길! 이번에는 꾹으로 뿜자.', markRun: '여기가 갈림길! 이번에는 꾹으로 달리자.', rewStars: '갈림길로 돌아온 판은 별 1개까지', tutSure: '한 번 더: 지금 판을 버린다',
     saveFail: '저장할 수 없다. 기록이 남지 않는다.', small: '창을 더 크게 해 주세요'
   },
   en: {
-    fireThen: 'THEN FIRE {p} ({r}×{l})', fireNow: 'FIRE NOW {p} ({r}×{l})', fireTag: 'FIRE {n}', cardNow: 'NOW', cardNext: 'NEXT', stripTip: 'TOP STRIP = ENEMIES ON THE WAY. ONE TOUCHED BY A BAR ARRIVES THIS STEP.', gapBand: 'ROAD LEFT BEHIND YOU: {n}',
+    /* 두 칸의 글: 윗줄 = 불이 어떻게 되나, 아랫줄 = 그 사이 무슨 일이 생기나 */
+    fireUp: 'FIRE GROWS {a} → {b}', fireDown: 'FIRE DROPS {a} → {b}', fireSame: 'FIRE STAYS {b}', formula: 'COMBO {r} × TAIL {l}', fireKill: 'ENEMY GOES DOWN', fireKills: '{n} ENEMIES GO DOWN', fireWall: 'WALL BREAKS', fireHurt: 'ENEMY HP {a} → {b}', stepNext: 'NEXT ENEMY {m} CLOSER', stepStay: 'ENEMY STAYS PUT', stepPush: 'ENEMY PUSHED BACK {m}', stepNew: 'A NEW ENEMY APPEARS', stepRoad: 'ROAD BEHIND LOSES {m}', stepCalm: 'NO ENEMY COMING', stepWin: 'YOU REACH THE GATE',
+    fireTag: 'FIRE {n}', cardNow: 'NOW', cardNext: 'NEXT', stripTip: 'TOP STRIP = ENEMIES ON THE WAY. ONE TOUCHED BY A BAR ARRIVES THIS STEP.', gapBand: 'ROAD LEFT BEHIND YOU: {n}',
     title: 'POLYWYRM', sub: 'WEIGHT OF THE TAIL', start: 'START', cont: 'CONTINUE', stages: 'STAGES', settings: 'SETTINGS', back: 'BACK', close: 'CLOSE',
     navHint: 'TAP = NEXT   HOLD = SELECT', pressAny: 'PRESS THE BUTTON', soundOff: 'PRESS ANY KEY FOR SOUND',
-    tap: 'TAP', hold: 'HOLD', tapDo: 'ATTACH', holdFire: 'FIRE', holdRun: 'RUN', step: 'STEP {n} BEATS', full: 'FULL',
+    tap: 'TAP', hold: 'HOLD', tapDo: 'GROW TAIL', holdFire: 'FIRE', holdRun: 'RUN', full: 'TAIL IS FULL',
     score: 'SCORE', gapLeft: '{n} BEHIND', stage: 'STAGE {n}',
     s1: 'FIRST BREATH', s2: 'CRUMBLING ROAD', s3: 'SWARM', s4: 'RUNNER', s5: 'GIANT', s6: 'CRESTED FOE', s7: 'STAR CARD', s8: 'ASH CARD', s9: 'DART', s10: 'WARDEN',
     n1: 'REACH THE GATE ON THE RIGHT. TAP = ADD THE CARD TO YOUR TAIL, HOLD = BREATHE FIRE. EITHER WAY YOU MOVE ONE CELL.', n2: 'THE ROAD FALLS BEHIND YOU AND ENEMIES WALK IN. COMPARE HOW FAR THEY COME WITH A LONG TAIL AND WITH NONE.',
@@ -1456,7 +1460,7 @@ var STRINGS = {
     g1e: 'THE NEXT WALL IS 6. TAP TO GROW YOUR TAIL.', g1f: 'TAP. A LONGER TAIL MAKES STRONGER FIRE.',
     g1g: 'TAP! COMBO 2 × TAIL 3 = FIRE 6.', g1h: 'HOLD! WALL 6 BREAKS. THE REST OF THE TAIL STAYS.',
     g2a: 'TAP! WITH A TAIL OF {t}, HOW FAR WILL THE ENEMY COME?', g2b: 'TAIL {l} IS HEAVY, {b} BEATS A STEP: THE ENEMY CAME {n} CELLS. BUT FIRE IS {p}! HOLD!',
-    g2c: 'TAIL {l} IS LIGHT, {b} BEATS A STEP: THE ENEMY CAME JUST {n}. HOLD TO RUN!', cmpTail: 'TAIL {l}', cmpVal: '{b} BEATS, ENEMY +{n}', stepFoe: '{n} BEATS, ENEMY +{m}', toGate: 'GATE IN {n}',
+    g2c: 'TAIL {l} IS LIGHT, {b} BEATS A STEP: THE ENEMY CAME JUST {n}. HOLD TO RUN!', cmpTail: 'TAIL {l}', cmpVal: '{b} BEATS, ENEMY +{n}', stepFoe: 'ENEMY {m} CLOSER', toGate: 'GATE IN {n}',
     hTap: 'A HOLD GETS YOU BITTEN. TAP!', perkHow: 'PICK POWERS ON THE STAGE SCREEN.', autoPerk: 'NEW POWER EQUIPPED: {name}.',
     hGrow: 'ENEMY {n} CELLS AHEAD (HEALTH {p}). START GROWING NOW: TAP.', hKill: 'HOLD NOW! FIRE IT ALL AND THE FRONT ENEMY FALLS.', hRun: 'ENEMY {n} CELLS AHEAD, STILL FAR. HOLD TO RUN.',
     hLight: 'ENEMY {n} CELLS AHEAD, STILL FAR. HOLD TO SHED YOUR TAIL.', hFull: 'YOUR TAIL IS FULL. HOLD!', hShed: 'A TAP DROPS YOUR TAIL TIP. HOLD TO SHRINK.',
@@ -1469,17 +1473,19 @@ var STRINGS = {
     pause: 'PAUSED', resume: 'RESUME', restart: 'RESTART', lang: 'LANGUAGE', sfx: 'SOUND', bgm: 'MUSIC', shake: 'LESS SHAKE', flash: 'LESS FLASH', on: 'ON', off: 'OFF', tutAgain: 'TUTORIAL AGAIN',
     hGrowWall: 'WALL {n} CELLS AHEAD (HEALTH {p}). TAP TO GROW YOUR TAIL.', hWall: 'HOLD NOW! FIRE IT ALL AND THE WALL AHEAD BREAKS.', hGate: 'THE GATE IS RIGHT AHEAD. HOLD!',
     hRunClear: 'NO ENEMY ON THE ROAD. HOLD TO RUN. KEEP HOLDING TO KEEP RUNNING.', hLightClear: 'NO ENEMY ON THE ROAD. HOLD TO SHED YOUR TAIL.', solo: 'YOUR TURN! WHEN AN ENEMY IS {n} CELLS AHEAD, START GROWING WITH TAPS.',
-    nearFoe: 'NEXT ENEMY IN {n}', noFoe: 'NO ENEMY ON THE ROAD', dist: '{n} AWAY', cells: '{n}', dieBite: 'BITTEN', dieFall: 'YOU FALL', fireClang: 'BOUNCES: WRONG CREST', fireMiss: 'FIRE {p}: NO TARGET', fireAsh: 'ASH: FIRE 0', shed: 'MOLT: TAIL DROPS',
+    nearFoe: 'NEXT ENEMY IN {n}', noFoe: 'NO ENEMY ON THE ROAD', dist: '{n} AWAY', cells: '{n}', dieBite: 'YOU GET BITTEN', dieFall: 'YOU FALL', fireClang: 'WRONG CREST: NO HARM', fireMiss: 'NO ENEMY IN REACH', fireAsh: 'ASH ONLY: FIRE 0', shed: 'MOLT: TAIL DROPS',
     clangTag: 'BOUNCE', forkAt: 'TURNING POINT: {n} BACK', forkSafe: 'STILL WINNABLE {n} BACK', forkTap: 'YOU NEEDED A TAP: GROW', forkFire: 'YOU NEEDED A HOLD: FIRE', forkRun: 'YOU NEEDED A HOLD: RUN',
     forkNote: 'PLAY ON FROM THERE. GOING BACK LIMITS YOU TO 1 STAR.', toFork: 'GO BACK THERE', markTap: 'THE TURNING POINT! THIS TIME, TAP TO GROW.', markFire: 'THE TURNING POINT! THIS TIME, HOLD TO FIRE.',
     markRun: 'THE TURNING POINT! THIS TIME, HOLD TO RUN.', rewStars: 'WENT BACK IN THIS RUN: 1 STAR AT MOST', tutSure: 'PRESS AGAIN: ENDS THIS RUN',
     saveFail: 'CANNOT SAVE. PROGRESS WILL NOT BE KEPT.', small: 'PLEASE MAKE THE WINDOW LARGER'
   },
   ja: {
-    fireThen: 'つなぐと炎 {p} ({r}×{l})', fireNow: '今の炎 {p} ({r}×{l})', fireTag: '炎 {n}', cardNow: '今の札', cardNext: '次の札', stripTip: '上の帯 = これから来る敵。棒が届いた敵は、この一歩で現れる。', gapBand: 'しっぽの後ろの道 {n}マス',
+    /* 두 칸의 글: 윗줄 = 불이 어떻게 되나, 아랫줄 = 그 사이 무슨 일이 생기나 */
+    fireUp: '炎が強くなる {a} → {b}', fireDown: '炎が弱くなる {a} → {b}', fireSame: '炎の強さはそのまま {b}', formula: 'コンボ {r} × しっぽ {l}', fireKill: '前の敵を倒す', fireKills: '敵を{n}体倒す', fireWall: '前の壁を壊す', fireHurt: '相手の体力 {a} → {b}', stepNext: '次の敵が{m}マス近づく', stepStay: '敵は動かない', stepPush: '敵が{m}マス下がる', stepNew: '新しい敵が現れる', stepRoad: '後ろの道が{m}マス崩れる', stepCalm: '近づく敵はいない', stepWin: '門に着く',
+    fireTag: '炎 {n}', cardNow: '今の札', cardNext: '次の札', stripTip: '上の帯 = これから来る敵。棒が届いた敵は、この一歩で現れる。', gapBand: 'しっぽの後ろの道 {n}マス',
     title: 'POLYWYRM', sub: 'しっぽの重さ', start: 'スタート', cont: 'つづきから', stages: 'ステージ', settings: '設定', back: '戻る', close: '閉じる',
     navHint: 'タップ = 次へ   長押し = 決定', pressAny: 'ボタンを押して開始', soundOff: '音を出すにはキーを押してください',
-    tap: 'タップ', hold: '長押し', tapDo: 'つなぐ', holdFire: '炎', holdRun: '走る', step: '一歩 {n}拍', full: '満杯',
+    tap: 'タップ', hold: '長押し', tapDo: 'つなぐ', holdFire: '炎を吐く', holdRun: '走る', full: 'しっぽが満杯',
     score: '得点', gapLeft: '後ろ {n}マス', stage: 'ステージ {n}',
     s1: 'はじめの息吹', s2: '崩れる道', s3: '敵の群れ', s4: '疾走者', s5: '巨人', s6: '紋章の敵', s7: '星の札', s8: '灰の札', s9: '飛ぶ矢', s10: '門番',
     n1: '右端の門に着けば成功。タップ = 札をしっぽにつなぐ、長押し = 炎を吐く。どちらでも1マス進む。', n2: '道が後ろから崩れ、敵が歩いてくる。しっぽが長い時と短い時で、敵が何マス来るか比べよう。',
@@ -1492,7 +1498,7 @@ var STRINGS = {
     g1e: '次の壁は6。タップでしっぽを伸ばそう。', g1f: 'タップ。しっぽが長いほど炎は強い。',
     g1g: 'タップ！コンボ2 × しっぽ3 = 炎6。', g1h: '長押し！壁6が壊れる。残りのしっぽはそのまま。',
     g2a: 'タップ！しっぽが{t}になると、敵はどれだけ近づく？', g2b: 'しっぽ{l}は重く、一歩{b}拍：敵が{n}マスも来た。でも炎は{p}！長押し！',
-    g2c: 'しっぽ{l}は軽く、一歩{b}拍：敵は{n}マスだけ。長押しで走れ！', cmpTail: 'しっぽ {l}', cmpVal: '{b}拍、敵 {n}マス', stepFoe: '{n}拍、敵が{m}マス来る', toGate: '門まで {n}マス',
+    g2c: 'しっぽ{l}は軽く、一歩{b}拍：敵は{n}マスだけ。長押しで走れ！', cmpTail: 'しっぽ {l}', cmpVal: '{b}拍、敵 {n}マス', stepFoe: '敵が{m}マス近づく', toGate: '門まで {n}マス',
     hTap: '長押しすると噛まれる。タップ！', perkHow: '能力はステージ選択で選べる。', autoPerk: '新しい能力を装備：{name}。',
     hGrow: '敵は{n}マス先（体力{p}）。今からタップでしっぽを伸ばそう。', hKill: '今だ、長押し！吐ききれば先頭の敵が倒れる。', hRun: '敵は{n}マス先、まだ遠い。長押しで走れ。',
     hLight: '敵は{n}マス先、まだ遠い。長押しでしっぽを捨てて軽く。', hFull: 'しっぽが満杯。長押し！', hShed: 'タップするとしっぽの先が落ちる。長押しで短く。',
@@ -1504,16 +1510,18 @@ var STRINGS = {
     p1: '長い息', p1d: '炎が2マス遠くまで届く。', p2: '先読み', p2d: '次の札がもう1枚見える。', p3: '脱皮', p3d: '1回だけ、噛まれる瞬間にしっぽを捨てて敵を4マス押し返す。',
     pause: '一時停止', resume: '再開', restart: '最初から', lang: '言語', sfx: '効果音', bgm: '音楽', shake: '揺れを減らす', flash: '点滅を減らす', on: 'オン', off: 'オフ', tutAgain: '練習をもう一度',
     hGrowWall: '壁は{n}マス先（体力{p}）。タップでしっぽを伸ばそう。', hWall: '今だ、長押し！吐ききれば前の壁が壊れる。', hGate: '門は目の前。長押し！', hRunClear: '道に敵はいない。長押しで走れ。押し続ければ走り続ける。', hLightClear: '道に敵はいない。長押しでしっぽを捨てて軽く。', solo: 'ここからは一人で！敵が{n}マス先まで来たら、タップで伸ばし始めよう。',
-    nearFoe: '先頭の敵 {n}マス先', noFoe: '道に敵なし', dist: '{n}マス', cells: '{n}マス', dieBite: '噛まれる', dieFall: '落ちる', fireClang: 'はじかれる：紋章が違う', fireMiss: '炎 {p}：届く敵なし', fireAsh: '灰：炎 0', shed: '脱皮：しっぽを捨てる', clangTag: 'はじく', forkAt: '{n}手前が分かれ道だった', forkSafe: '{n}手前ならまだ勝てた',
+    nearFoe: '先頭の敵 {n}マス先', noFoe: '道に敵なし', dist: '{n}マス', cells: '{n}マス', dieBite: '敵に噛まれる', dieFall: '道から落ちる', fireClang: '紋章が違い、はじかれる', fireMiss: '炎が敵に届かない', fireAsh: '灰を払うだけ：炎 0', shed: '脱皮：しっぽを捨てる', clangTag: 'はじく', forkAt: '{n}手前が分かれ道だった', forkSafe: '{n}手前ならまだ勝てた',
     forkTap: 'タップで伸ばすべきだった', forkFire: '長押しで吐くべきだった', forkRun: '長押しで走るべきだった', forkNote: 'そこから続けられる。戻ると星は1個まで。', toFork: '分かれ道へ', markTap: 'ここが分かれ道！今度はタップで伸ばそう。', markFire: 'ここが分かれ道！今度は長押しで炎を吐こう。',
     markRun: 'ここが分かれ道！今度は長押しで走ろう。', rewStars: '分かれ道に戻った回は星1個まで', tutSure: 'もう一度押すと今の回を終える',
     saveFail: '保存できません。記録は残りません。', small: '画面を大きくしてください'
   },
   zh: {
-    fireThen: '接上后火焰 {p} ({r}×{l})', fireNow: '现在火焰 {p} ({r}×{l})', fireTag: '火焰 {n}', cardNow: '当前', cardNext: '之后', stripTip: '上方横条 = 即将出现的敌人。被色条碰到的，这一步就会出现。', gapBand: '尾巴后面的路 {n}格',
+    /* 두 칸의 글: 윗줄 = 불이 어떻게 되나, 아랫줄 = 그 사이 무슨 일이 생기나 */
+    fireUp: '火焰变强 {a} → {b}', fireDown: '火焰变弱 {a} → {b}', fireSame: '火焰强度不变 {b}', formula: '连击 {r} × 尾巴 {l}', fireKill: '打倒前面的敌人', fireKills: '打倒{n}个敌人', fireWall: '打碎前面的墙', fireHurt: '对方体力 {a} → {b}', stepNext: '下一个敌人走近{m}格', stepStay: '敌人原地不动', stepPush: '敌人后退{m}格', stepNew: '新敌人出现', stepRoad: '身后的路塌{m}格', stepCalm: '没有敌人靠近', stepWin: '到达大门',
+    fireTag: '火焰 {n}', cardNow: '当前', cardNext: '之后', stripTip: '上方横条 = 即将出现的敌人。被色条碰到的，这一步就会出现。', gapBand: '尾巴后面的路 {n}格',
     title: 'POLYWYRM', sub: '尾巴的重量', start: '开始', cont: '继续', stages: '关卡', settings: '设置', back: '返回', close: '关闭',
     navHint: '点按 = 下一个   长按 = 确定', pressAny: '按下按钮开始', soundOff: '按任意键开启声音',
-    tap: '点按', hold: '长按', tapDo: '接上', holdFire: '火焰', holdRun: '奔跑', step: '一步 {n}拍', full: '已满',
+    tap: '点按', hold: '长按', tapDo: '接到尾巴', holdFire: '喷火', holdRun: '奔跑', full: '尾巴已满',
     score: '分数', gapLeft: '身后 {n}格', stage: '第{n}关',
     s1: '第一口气', s2: '崩塌之路', s3: '敌群', s4: '疾行者', s5: '巨人', s6: '纹章敌人', s7: '星牌', s8: '灰牌', s9: '飞箭', s10: '守门人',
     n1: '走到最右边的大门就成功。点按 = 把牌接到尾巴，长按 = 喷火。两种都会前进1格。', n2: '道路从身后崩塌，敌人走过来。比一比尾巴长和尾巴短时，敌人各走近几格。',
@@ -1526,7 +1534,7 @@ var STRINGS = {
     g1e: '下一堵墙是6。点按让尾巴变长。', g1f: '点按。尾巴越长，火焰越强。',
     g1g: '点按！连击2 × 尾巴3 = 火焰6。', g1h: '长按！墙6被打碎。剩下的尾巴会留着。',
     g2a: '点按！尾巴变成{t}节后，敌人会走近多少？', g2b: '尾巴{l}节很重，一步{b}拍：敌人走近了{n}格。但火焰有{p}！长按！',
-    g2c: '尾巴{l}节很轻，一步{b}拍：敌人只走近{n}格。长按奔跑！', cmpTail: '尾巴 {l}节', cmpVal: '{b}拍，敌人 {n}格', stepFoe: '{n}拍，敌人近{m}格', toGate: '离大门 {n}格',
+    g2c: '尾巴{l}节很轻，一步{b}拍：敌人只走近{n}格。长按奔跑！', cmpTail: '尾巴 {l}节', cmpVal: '{b}拍，敌人 {n}格', stepFoe: '敌人走近{m}格', toGate: '离大门 {n}格',
     hTap: '长按会被咬。点按！', perkHow: '在选择关卡画面挑选能力。', autoPerk: '已装备新能力：{name}。',
     hGrow: '敌人在前方{n}格（体力{p}）。现在开始点按，让尾巴变长。', hKill: '现在长按！全部喷出就能打倒最前面的敌人。', hRun: '敌人在前方{n}格，还远。长按奔跑。',
     hLight: '敌人在前方{n}格，还远。长按甩掉尾巴，轻装前进。', hFull: '尾巴已满。长按！', hShed: '点按会让尾巴末端掉下去。长按缩短。',
@@ -1538,7 +1546,7 @@ var STRINGS = {
     p1: '长吐息', p1d: '火焰多延伸2格。', p2: '先见', p2d: '多看到一张接下来的牌。', p3: '蜕皮', p3d: '每局一次，被咬的瞬间丢掉尾巴，把敌人推开4格。',
     pause: '暂停', resume: '继续', restart: '重新开始', lang: '语言', sfx: '音效', bgm: '音乐', shake: '减少晃动', flash: '减少闪烁', on: '开', off: '关', tutAgain: '重看教学',
     hGrowWall: '墙在前方{n}格（体力{p}）。点按让尾巴变长。', hWall: '现在长按！全部喷出就能打碎前面的墙。', hGate: '大门就在眼前。长按！', hRunClear: '路上没有敌人。长按奔跑，按住不放就一直跑。', hLightClear: '路上没有敌人。长按甩掉尾巴，轻装前进。', solo: '接下来靠自己！敌人到前方{n}格时，就开始点按变长。', nearFoe: '最前面的敌人 {n}格',
-    noFoe: '路上没有敌人', dist: '{n}格', cells: '{n}格', dieBite: '会被咬', dieFall: '会掉下去', fireClang: '被弹开：纹章不同', fireMiss: '火焰 {p}：打不到敌人', fireAsh: '灰牌：火焰 0', shed: '蜕皮：丢掉尾巴', clangTag: '弹开', forkAt: '{n}步前是分岔点', forkSafe: '{n}步前还能过关', forkTap: '当时应该点按，让尾巴变长',
+    noFoe: '路上没有敌人', dist: '{n}格', cells: '{n}格', dieBite: '被敌人咬到', dieFall: '从路上掉下去', fireClang: '纹章不同，会弹开', fireMiss: '火焰够不到敌人', fireAsh: '只抖掉灰：火焰 0', shed: '蜕皮：丢掉尾巴', clangTag: '弹开', forkAt: '{n}步前是分岔点', forkSafe: '{n}步前还能过关', forkTap: '当时应该点按，让尾巴变长',
     forkFire: '当时应该长按喷火', forkRun: '当时应该长按奔跑', forkNote: '可以从那里继续。回去后最多1颗星。', toFork: '回到分岔点', markTap: '这里就是分岔点！这次点按，让尾巴变长。', markFire: '这里就是分岔点！这次长按喷火。', markRun: '这里就是分岔点！这次长按奔跑。', rewStars: '回过分岔点，最多1颗星', tutSure: '再按一次：放弃这一局',
     saveFail: '无法保存。记录不会保留。', small: '请把窗口放大'
   }
@@ -2249,6 +2257,16 @@ const View = (function () {
       api.TB(fmt(t_('cells'), { n: Math.max(1, Math.round(e.x - V.h)) }), b.x + 23, y + 4, b.w - 33, 12, { size: 1, lines: 1, align: 'c' }, 'edge' + i);
     }
   }
+  /* 두 칸의 글 [문구 키, 치환, 색]. 규칙 용어(박·콤보 식) 대신 누르면 눈앞에 일어날 일을 말한다. 달리기는 불이 없으므로 null */
+  function payoff(S, p, w) {
+    if (!w) { const q = Sim.shots(S.tail)[0], a = q ? q.p : 0, b = Sim.run(S.tail.concat([Sim.card(S, 0)])).p; return [b > a ? 'fireUp' : b < a ? 'fireDown' : 'fireSame', { a: a, b: b }, b > a ? 'fire1' : 'dim']; }
+    if (!S.tail.length) return null; const H = p.hits; if (!H.length) return p.s === Sim.ASH ? ['fireAsh', null, 'dim'] : p.clang ? ['fireClang', null, 'danger'] : ['fireMiss', null, 'dim'];
+    const e = S.en.find(q => q.id === H[0].id); return p.kill > 1 ? ['fireKills', { n: p.kill }, 'good'] : p.kill ? [e.k === 'block' ? 'fireWall' : 'fireKill', null, 'good'] : ['fireHurt', { a: e.hp, b: e.hp - H[0].d }, 'fire1'];
+  }
+  function cost(S, p) {
+    if (p.win) return ['stepWin', null, 'good']; const f = p.foe; if (f) return f.n > 0 ? [p.kill ? 'stepNext' : 'stepFoe', { m: f.n }] : f.n < 0 ? ['stepPush', { m: -f.n }] : ['stepStay'];
+    if (p.S.en.some(e => Sim.KIND[e.k].every)) return ['stepNew']; return p.c > S.c && p.c > 0 ? ['stepRoad', { m: p.c - S.c }] : ['stepCalm'];
+  }
   function hud() {
     const S = Game.S, P = Game.pv, b = Game.band, want = b && !Stage.on ? b.want : -1, D = (n, f) => safe(g, n, f), t = env.t;
     D('hud', () => {
@@ -2267,11 +2285,13 @@ const View = (function () {
       Art.keyPic(g, c.x + 6 + (Game.shake[w] > 0 ? Math.round(Math.sin(Game.shake[w] * 40) * 3) : 0), c.y + 6, w, want === w ? demo(t) : 0);
       const ic = p.fail ? 'skull' : p.deny ? 'full' : p.molt ? 'perk3' : p.kill ? 'check' : ''; if (ic) Art.icon(g, c.x + c.w - 22, c.y + 5, ic, co);
       const x = c.x + 36, dim = want >= 0 && want !== w; api.TB(t_(w ? 'hold' : 'tap') + ' ' + t_(w ? (L0 ? 'holdFire' : 'holdRun') : 'tapDo'), x, c.y + 5, c.w - 60, 16, { size: 2, lines: 1, color: dim ? 'dim' : w ? 'hold' : 'tap' }, 'chip' + w);
-      const still = !S.st.crumble[0] && !S.st.waves.length;   /* 아무것도 다가오지 않는 1스테이지에는 걸음 박을 안 적는다 */
-      if (p.fail) api.TB(t_(p.cause === 'fall' ? 'dieFall' : 'dieBite'), x, c.y + 26, c.w - 42, 16, { size: 2, lines: 1, color: 'danger' }, 'step' + w);   /* 죽는 수에는 숫자를 적지 않는다 */
-      else if (p.deny || !still) api.TB(p.deny ? t_('full') : p.foe && p.foe.n > 0 ? fmt(t_('stepFoe'), { n: p.cost, m: p.foe.n }) : fmt(t_('step'), { n: p.cost }), x, c.y + 28, c.w - 42, 11, { size: 1, lines: 1, color: p.fail ? 'danger' : 'paper' }, 'step' + w);
-      if (p.molt && !p.fail) api.TB(t_('shed'), x, c.y + 44, c.w - 42, 11, { size: 1, lines: 1, color: 'star' }, 'shed' + w);   /* 붙인 카드까지 다 버려지므로 '붙이면 불 n' 은 거짓이 된다 */
-      else if (r.r && !(w === 0 && (p.deny || p.fail))) { const k = !w ? 'fireThen' : p.hits.length ? 'fireNow' : r.s === Sim.ASH ? 'fireAsh' : p.clang ? 'fireClang' : 'fireMiss'; api.TB(fmt(t_(k), { p: r.p, r: r.r, l: l }), x, c.y + (still ? 32 : 44), c.w - 42, 11, { size: 1, lines: 1, color: k === 'fireNow' ? 'fire1' : k === 'fireClang' ? 'danger' : 'dim' }, 'combo' + w); }
+      const still = !S.st.crumble[0] && !S.st.waves.length, ln = (q, y, key) => api.TB(fmt(t_(q[0]), q[1] || {}), x, c.y + y, c.w - 40, 11, { size: 1, lines: 1, color: q[2] || 'paper' }, key), A = payoff(S, p, w);
+      if (p.fail) { api.TB(t_(p.cause === 'fall' ? 'dieFall' : 'dieBite'), x, c.y + 26, c.w - 40, 16, { size: 2, lines: 1, color: 'danger' }, 'step' + w); if (w && A) ln(A, 45, 'combo' + w); }   /* 죽는 수: 결과를 크게, 숫자 없이 */
+      else if (p.deny) ln(['full'], 28, 'step' + w);
+      else {
+        if (p.molt) ln(['shed', null, 'star'], 28, 'shed' + w); else if (A) ln(A, 28, 'combo' + w);   /* 윗줄: 불이 어떻게 되나 */
+        const y = A || p.molt ? 44 : 28; if (!still || p.win) ln(cost(S, p), y, 'step' + w); else if (r.r) ln(['formula', { r: r.r, l: l }, 'dim'], y, 'formula' + w);   /* 아랫줄: 그 사이 무슨 일이 생기나. 아무것도 다가오지 않는 1스테이지에는 불 세기를 셈하는 법 */
+      }
     });
     const N = Game.nag;
     if (N && N.n >= CONFIG.NAG_AFTER) D('nag', () => { const n = Pc.nag; Art.panel(g, n.x, n.y, n.w, n.h, 'card'); g.setTransform(2, 0, 0, 2, n.x + 8, n.y + 8); Art.keyPic(g, 0, 0, N.want, demo(t)); g.setTransform(1, 0, 0, 1, 0, 0); api.TB(t_(N.want ? 'needHold' : 'needTap'), n.x + 62, n.y + 6, n.w - 70, n.h - 12, { size: 2, lines: 2, color: N.want ? 'hold' : 'tap' }, 'nag'); });
