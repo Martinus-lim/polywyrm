@@ -15,7 +15,7 @@ Both actions always move you one cell. That removes the usual "wait and build" o
 
 The second stage opens with a staged comparison instead of an explanation. You start with a long tail, take one heavy step and watch the enemy come three cells. Then you burn everything, take one light step and watch the next enemy come one cell. Both results stay on screen side by side.
 
-The game shows the outcome before you commit. Each action panel states how many beats will pass, how many cells the nearest enemy will come, how strong the fire is now or would be after attaching, and a skull if the move is fatal.
+The game shows the outcome before you commit. Each action panel says in plain words what will happen: whether the fire grows or drops, whether an enemy goes down, how many cells the nearest enemy will come, and whether the move is deadly.
 
 When you lose, the game finds the turning point: the last move at which the stage could still be won. The fail screen says how many moves ago that was and what you should have pressed, and one hold puts you back there with that press highlighted once. You can go back as often as you like, but a run that used it earns only one star, so two and three stars still mean a clean run.
 
