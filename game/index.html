@@ -1434,7 +1434,7 @@ var STRINGS = {
     p1: '긴 숨', p1d: '불이 2칸 더 멀리 닿는다.', p2: '선견', p2d: '다음 카드가 한 장 더 보인다.', p3: '허물', p3d: '한 판에 한 번, 물리는 순간 꼬리를 버리고 적을 4칸 밀어낸다.',
     pause: '일시정지', resume: '계속', restart: '처음부터', lang: '언어', sfx: '효과음', bgm: '배경음', shake: '흔들림 줄이기', flash: '번쩍임 줄이기', on: '켬', off: '끔', tutAgain: '튜토리얼 다시',
     hGrowWall: '벽이 {n}칸 앞(체력 {p}). 톡으로 꼬리를 기르자.', hWall: '지금 꾹! 끝까지 뿜으면 앞의 벽이 부서진다.', hGate: '관문이 바로 앞이다. 꾹!', hRunClear: '길에 적이 없다. 꾹으로 달려라. 누르고 있으면 계속 달린다.', hLightClear: '길에 적이 없다. 꾹으로 꼬리를 털어 가볍게.',
-    solo: '이제 혼자서! 적이 {n}칸 앞까지 오면 톡으로 기르기 시작하자.', nearFoe: '맨 앞 적 {n}칸 앞', noFoe: '길에 적 없음', cells: '{n}칸', dieBite: '물린다', dieFall: '떨어진다', fireClang: '튕긴다: 문양이 다르다', fireMiss: '불 {p}: 닿는 적 없음', fireAsh: '잿더미: 불 0', shed: '허물: 꼬리를 버린다',
+    solo: '이제 혼자서! 적이 {n}칸 앞까지 오면 톡으로 기르기 시작하자.', nearFoe: '맨 앞 적 {n}칸 앞', noFoe: '길에 적 없음', dist: '{n}칸', cells: '{n}칸', dieBite: '물린다', dieFall: '떨어진다', fireClang: '튕긴다: 문양이 다르다', fireMiss: '불 {p}: 닿는 적 없음', fireAsh: '잿더미: 불 0', shed: '허물: 꼬리를 버린다',
     clangTag: '튕김', forkAt: '{n}수 전이 갈림길이었다', forkSafe: '{n}수 전에는 깰 수 있었다', forkTap: '그때 톡으로 길렀어야 했다', forkFire: '그때 꾹으로 뿜었어야 했다', forkRun: '그때 꾹으로 달렸어야 했다', forkNote: '그 자리부터 이어 할 수 있다. 돌아가면 별은 1개까지.', toFork: '갈림길로',
     markTap: '여기가 갈림길! 이번에는 톡으로 기르자.', markFire: '여기가 갈림길! 이번에는 꾹으로 뿜자.', markRun: '여기가 갈림길! 이번에는 꾹으로 달리자.', rewStars: '갈림길로 돌아온 판은 별 1개까지', tutSure: '한 번 더: 지금 판을 버린다',
     saveFail: '저장할 수 없다. 기록이 남지 않는다.', small: '창을 더 크게 해 주세요'
@@ -1469,7 +1469,7 @@ var STRINGS = {
     pause: 'PAUSED', resume: 'RESUME', restart: 'RESTART', lang: 'LANGUAGE', sfx: 'SOUND', bgm: 'MUSIC', shake: 'LESS SHAKE', flash: 'LESS FLASH', on: 'ON', off: 'OFF', tutAgain: 'TUTORIAL AGAIN',
     hGrowWall: 'WALL {n} CELLS AHEAD (HEALTH {p}). TAP TO GROW YOUR TAIL.', hWall: 'HOLD NOW! FIRE IT ALL AND THE WALL AHEAD BREAKS.', hGate: 'THE GATE IS RIGHT AHEAD. HOLD!',
     hRunClear: 'NO ENEMY ON THE ROAD. HOLD TO RUN. KEEP HOLDING TO KEEP RUNNING.', hLightClear: 'NO ENEMY ON THE ROAD. HOLD TO SHED YOUR TAIL.', solo: 'YOUR TURN! WHEN AN ENEMY IS {n} CELLS AHEAD, START GROWING WITH TAPS.',
-    nearFoe: 'NEXT ENEMY IN {n}', noFoe: 'NO ENEMY ON THE ROAD', cells: '{n}', dieBite: 'BITTEN', dieFall: 'YOU FALL', fireClang: 'BOUNCES: WRONG CREST', fireMiss: 'FIRE {p}: NO TARGET', fireAsh: 'ASH: FIRE 0', shed: 'MOLT: TAIL DROPS',
+    nearFoe: 'NEXT ENEMY IN {n}', noFoe: 'NO ENEMY ON THE ROAD', dist: '{n} AWAY', cells: '{n}', dieBite: 'BITTEN', dieFall: 'YOU FALL', fireClang: 'BOUNCES: WRONG CREST', fireMiss: 'FIRE {p}: NO TARGET', fireAsh: 'ASH: FIRE 0', shed: 'MOLT: TAIL DROPS',
     clangTag: 'BOUNCE', forkAt: 'TURNING POINT: {n} BACK', forkSafe: 'STILL WINNABLE {n} BACK', forkTap: 'YOU NEEDED A TAP: GROW', forkFire: 'YOU NEEDED A HOLD: FIRE', forkRun: 'YOU NEEDED A HOLD: RUN',
     forkNote: 'PLAY ON FROM THERE. GOING BACK LIMITS YOU TO 1 STAR.', toFork: 'GO BACK THERE', markTap: 'THE TURNING POINT! THIS TIME, TAP TO GROW.', markFire: 'THE TURNING POINT! THIS TIME, HOLD TO FIRE.',
     markRun: 'THE TURNING POINT! THIS TIME, HOLD TO RUN.', rewStars: 'WENT BACK IN THIS RUN: 1 STAR AT MOST', tutSure: 'PRESS AGAIN: ENDS THIS RUN',
@@ -1504,7 +1504,7 @@ var STRINGS = {
     p1: '長い息', p1d: '炎が2マス遠くまで届く。', p2: '先読み', p2d: '次の札がもう1枚見える。', p3: '脱皮', p3d: '1回だけ、噛まれる瞬間にしっぽを捨てて敵を4マス押し返す。',
     pause: '一時停止', resume: '再開', restart: '最初から', lang: '言語', sfx: '効果音', bgm: '音楽', shake: '揺れを減らす', flash: '点滅を減らす', on: 'オン', off: 'オフ', tutAgain: '練習をもう一度',
     hGrowWall: '壁は{n}マス先（体力{p}）。タップでしっぽを伸ばそう。', hWall: '今だ、長押し！吐ききれば前の壁が壊れる。', hGate: '門は目の前。長押し！', hRunClear: '道に敵はいない。長押しで走れ。押し続ければ走り続ける。', hLightClear: '道に敵はいない。長押しでしっぽを捨てて軽く。', solo: 'ここからは一人で！敵が{n}マス先まで来たら、タップで伸ばし始めよう。',
-    nearFoe: '先頭の敵 {n}マス先', noFoe: '道に敵なし', cells: '{n}マス', dieBite: '噛まれる', dieFall: '落ちる', fireClang: 'はじかれる：紋章が違う', fireMiss: '炎 {p}：届く敵なし', fireAsh: '灰：炎 0', shed: '脱皮：しっぽを捨てる', clangTag: 'はじく', forkAt: '{n}手前が分かれ道だった', forkSafe: '{n}手前ならまだ勝てた',
+    nearFoe: '先頭の敵 {n}マス先', noFoe: '道に敵なし', dist: '{n}マス', cells: '{n}マス', dieBite: '噛まれる', dieFall: '落ちる', fireClang: 'はじかれる：紋章が違う', fireMiss: '炎 {p}：届く敵なし', fireAsh: '灰：炎 0', shed: '脱皮：しっぽを捨てる', clangTag: 'はじく', forkAt: '{n}手前が分かれ道だった', forkSafe: '{n}手前ならまだ勝てた',
     forkTap: 'タップで伸ばすべきだった', forkFire: '長押しで吐くべきだった', forkRun: '長押しで走るべきだった', forkNote: 'そこから続けられる。戻ると星は1個まで。', toFork: '分かれ道へ', markTap: 'ここが分かれ道！今度はタップで伸ばそう。', markFire: 'ここが分かれ道！今度は長押しで炎を吐こう。',
     markRun: 'ここが分かれ道！今度は長押しで走ろう。', rewStars: '分かれ道に戻った回は星1個まで', tutSure: 'もう一度押すと今の回を終える',
     saveFail: '保存できません。記録は残りません。', small: '画面を大きくしてください'
@@ -1538,7 +1538,7 @@ var STRINGS = {
     p1: '长吐息', p1d: '火焰多延伸2格。', p2: '先见', p2d: '多看到一张接下来的牌。', p3: '蜕皮', p3d: '每局一次，被咬的瞬间丢掉尾巴，把敌人推开4格。',
     pause: '暂停', resume: '继续', restart: '重新开始', lang: '语言', sfx: '音效', bgm: '音乐', shake: '减少晃动', flash: '减少闪烁', on: '开', off: '关', tutAgain: '重看教学',
     hGrowWall: '墙在前方{n}格（体力{p}）。点按让尾巴变长。', hWall: '现在长按！全部喷出就能打碎前面的墙。', hGate: '大门就在眼前。长按！', hRunClear: '路上没有敌人。长按奔跑，按住不放就一直跑。', hLightClear: '路上没有敌人。长按甩掉尾巴，轻装前进。', solo: '接下来靠自己！敌人到前方{n}格时，就开始点按变长。', nearFoe: '最前面的敌人 {n}格',
-    noFoe: '路上没有敌人', cells: '{n}格', dieBite: '会被咬', dieFall: '会掉下去', fireClang: '被弹开：纹章不同', fireMiss: '火焰 {p}：打不到敌人', fireAsh: '灰牌：火焰 0', shed: '蜕皮：丢掉尾巴', clangTag: '弹开', forkAt: '{n}步前是分岔点', forkSafe: '{n}步前还能过关', forkTap: '当时应该点按，让尾巴变长',
+    noFoe: '路上没有敌人', dist: '{n}格', cells: '{n}格', dieBite: '会被咬', dieFall: '会掉下去', fireClang: '被弹开：纹章不同', fireMiss: '火焰 {p}：打不到敌人', fireAsh: '灰牌：火焰 0', shed: '蜕皮：丢掉尾巴', clangTag: '弹开', forkAt: '{n}步前是分岔点', forkSafe: '{n}步前还能过关', forkTap: '当时应该点按，让尾巴变长',
     forkFire: '当时应该长按喷火', forkRun: '当时应该长按奔跑', forkNote: '可以从那里继续。回去后最多1颗星。', toFork: '回到分岔点', markTap: '这里就是分岔点！这次点按，让尾巴变长。', markFire: '这里就是分岔点！这次长按喷火。', markRun: '这里就是分岔点！这次长按奔跑。', rewStars: '回过分岔点，最多1颗星', tutSure: '再按一次：放弃这一局',
     saveFail: '无法保存。记录不会保留。', small: '请把窗口放大'
   }
@@ -2213,6 +2213,8 @@ const View = (function () {
     B('track', () => { tr0.c = V.c; tr0.cf = V.cf; tr0.len = V.len; tr0.G = V.G; tr0.x0 = cam; tr0.x1 = cam + 480; tr0.open = V.open; tr0.t = env.t; Art.track(g, tr0); });
     if (idle && P) B('marks', () => {
       if (S.tail.length) Art.reach(g, (S.h + 1) * 16, F, Sim.range(S) * 16, 1);
+      const near = S.en[0], R = S.tail.length ? Sim.range(S) : 0, D = near ? near.x - S.h : 0;   /* 길바닥 칸 눈금: 용 앞 첫 칸부터 맨 앞 적이 선 칸까지 한 칸에 한 토막. 불이 닿는 칸은 주황 */
+      for (let i = 1; i <= Math.max(D, R); i++) { const x = (S.h + i) * 16; if (x - cam >= 480) break; g.fillStyle = C(i <= R ? 'hold' : 'paper'); g.fillRect(x + 1, F + 2, 14, 2); if (i % 5 === 0) g.fillRect(x + 7, F + 4, 2, 3); }
       const M = [[], []]; for (let w = 0; w < 2; w++) { if (P[w].deny) continue; for (const e of P[w].S.en) { if (!Sim.KIND[e.k].every) continue; if (M[w].length >= CONFIG.MARKS) break; const kill = P[w].fail && e.id === P[w].by; M[w].push([kill ? P[w].h : e.x, kill]); } }
       for (let w = 0; w < 2; w++) for (const q of M[w]) { const x = q[0] * 16, both = M[1 - w].some(r => r[0] === q[0]); if (!both) { Art.mark(g, x, 153, w, q[1]); continue; } g.save(); g.beginPath(); g.rect(x + (w ? 8 : 0), 145, 8, 20); g.clip(); Art.mark(g, x, 153, w, q[1]); g.restore(); }   /* 톡·꾹이 같은 칸이면 왼쪽 반은 톡, 오른쪽 반은 꾹 색 */
       const r = V.trail; if (r) { g.fillStyle = C(r.which ? 'hold' : 'tap'); for (let c = r.x0; c < r.x1; c++) { g.fillRect(c * 16 + 3, 163, 11, 2); g.fillRect(c * 16 + 2, 162, 2, 4); } }   /* 방금 그 적이 걸어온 칸 */
@@ -2227,8 +2229,15 @@ const View = (function () {
       if (idle && P && P[1].clang) { const e = V.en.find(q => q.id === P[1].clang); if (e) api.T(t_('clangTag'), e.x * 16 + 8 - cam, F - Stage.HT[e.k] - 21, { size: 1, align: 'c', color: 'danger', shadow: 'ink' }, 'clangTag'); }   /* 지금 뿜으면 튕길 적 */
       if (S.over === 2 && V.biter) { const e = V.en.find(q => q.id === V.biter); if (e) Art.icon(g, Math.round(e.x * 16), F - Stage.HT[e.k] - 28, 'skull', co); }
     });
+    if (idle && P) safe(g, 'dist', () => dist(S, cam));
     const gp = S.st.crumble[0] && idle ? Sim.gap(S) : 9; if (gp <= 3) { const x = clamp((S.h - S.tail.length) * 16 + 8 - cam, 36, 444); safe(g, 'gap plate', () => Art.panel(g, Math.round(x) - 32, 157, 64, 15, 'dark')); api.TB(fmt(t_('gapLeft'), { n: gp }), Math.round(x) - 30, 159, 60, 11, { size: 1, lines: 1, align: 'c', color: gp <= 1 ? 'danger' : 'paper' }, 'gapLeft'); }
     safe(g, 'edge', () => edge(cam));
+  }
+  /* 용과 맨 앞 적 사이의 칸 수. 띠의 글은 경고가 뜨면 밀려나므로 그 사이에 늘 적는다. 틈이 좁으면 둘의 머리 위로 올린다. 화면 밖 적은 가장자리 표가 말한다 */
+  function dist(S, cam) {
+    const e = S.en[0]; if (!e || e.x * 16 - cam >= 480) return; const d = e.x - S.h, F = CONFIG.FLOOR_Y, w = 44, x0 = (S.h + 1) * 16 - cam + 6, x1 = e.x * 16 - cam - 2, wide = x1 - x0 >= w + 8, x = Math.round((x0 + x1) / 2), y = wide ? F - 24 : Math.min(F - 52, F - Stage.HT[e.k] - 38), hot = S.tail.length && d <= Sim.range(S), c = hot ? 'hold' : 'paper';
+    if (wide) { g.fillStyle = C(c); g.fillRect(x0 + 2, y + 7, x1 - x0 - 4, 1); for (let k = 0; k < 4; k++) { g.fillRect(x0 + k, y + 7 - k, 1, 1 + 2 * k); g.fillRect(x1 - 1 - k, y + 7 - k, 1, 1 + 2 * k); } }
+    Art.panel(g, x - w / 2, y, w, 15, 'dark'); api.TB(fmt(t_('dist'), { n: d }), x - w / 2 + 2, y + 2, w - 4, 11, { size: 1, lines: 1, align: 'c', color: c }, 'dist');
   }
   /* 길 위에 있는데 화면 오른쪽 밖인 적: 가장자리에 화살표 + 미니 적 + 몇 칸 앞. 가까운 것부터 아래에서 위로, 넘치면 맨 위 줄에 +수 */
   api.off = cam => V.en.filter(e => e.hp > 0 && e.x * 16 - cam >= 480);
