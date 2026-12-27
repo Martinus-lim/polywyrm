@@ -1407,7 +1407,7 @@ const EASE = n => (typeof Ease[n] === 'function' ? Ease[n] : Ease.outCubic);
 var STRINGS = {
   ko: {
     /* 두 칸의 글: 윗줄 = 불이 어떻게 되나, 아랫줄 = 그 사이 무슨 일이 생기나 */
-    fireUp: '불이 세진다 {a} → {b}', fireDown: '불이 약해진다 {a} → {b}', fireSame: '불 세기 그대로 {b}', formula: '콤보 {r} × 꼬리 {l}', fireKill: '앞의 적을 쓰러뜨린다', fireKills: '적 {n}마리를 쓰러뜨린다', fireWall: '앞의 벽을 부순다', fireHurt: '상대 체력 {a} → {b}', stepNext: '다음 적이 {m}칸 다가온다', stepStay: '적은 제자리다', stepPush: '적이 {m}칸 밀려난다', stepNew: '새 적이 나타난다', stepRoad: '뒤쪽 길이 {m}칸 무너진다', stepCalm: '다가오는 적이 없다', stepWin: '관문에 도착한다',
+    fireUp: '불이 세진다 {a} → {b}', fireDown: '불이 약해진다 {a} → {b}', fireSame: '불 세기 그대로 {b}', formula: '콤보 {r} × 꼬리 {l}', fireKill: '앞의 적을 쓰러뜨린다', fireKills: '적 {n}마리를 쓰러뜨린다', fireWall: '앞의 벽을 부순다', fireHurt: '상대 체력 {a} → {b}', stepNext: '다음 적이 {m}칸 다가온다', stepStay: '적은 제자리다', stepNextStay: '다음 적은 제자리다', stepPush: '적이 {m}칸 밀려난다', stepNew: '새 적이 나타난다', stepRoad: '뒤쪽 길이 {m}칸 무너진다', stepCalm: '다가오는 적이 없다', stepWin: '관문에 도착한다',
     fireTag: '불 {n}', cardNow: '지금', cardNext: '그다음', stripTip: '위 띠 = 곧 올 적. 막대가 적에 닿으면 이번 걸음에 나온다.', gapBand: '꼬리 뒤 남은 길 {n}칸',
     title: 'POLYWYRM', sub: '꼬리의 무게', start: '시작', cont: '이어 하기', stages: '스테이지', settings: '설정', back: '뒤로', close: '닫기',
     navHint: '톡 = 다음   꾹 = 선택', pressAny: '버튼을 누르면 시작', soundOff: '소리를 켜려면 아무 키나 누르세요',
@@ -1443,7 +1443,7 @@ var STRINGS = {
   },
   en: {
     /* 두 칸의 글: 윗줄 = 불이 어떻게 되나, 아랫줄 = 그 사이 무슨 일이 생기나 */
-    fireUp: 'FIRE GROWS {a} → {b}', fireDown: 'FIRE DROPS {a} → {b}', fireSame: 'FIRE STAYS {b}', formula: 'COMBO {r} × TAIL {l}', fireKill: 'ENEMY GOES DOWN', fireKills: '{n} ENEMIES GO DOWN', fireWall: 'WALL BREAKS', fireHurt: 'ENEMY HP {a} → {b}', stepNext: 'NEXT ENEMY {m} CLOSER', stepStay: 'ENEMY STAYS PUT', stepPush: 'ENEMY PUSHED BACK {m}', stepNew: 'A NEW ENEMY APPEARS', stepRoad: 'ROAD BEHIND LOSES {m}', stepCalm: 'NO ENEMY COMING', stepWin: 'YOU REACH THE GATE',
+    fireUp: 'FIRE GROWS {a} → {b}', fireDown: 'FIRE DROPS {a} → {b}', fireSame: 'FIRE STAYS {b}', formula: 'COMBO {r} × TAIL {l}', fireKill: 'ENEMY GOES DOWN', fireKills: '{n} ENEMIES GO DOWN', fireWall: 'WALL BREAKS', fireHurt: 'ENEMY HP {a} → {b}', stepNext: 'NEXT ENEMY {m} CLOSER', stepStay: 'ENEMY STAYS PUT', stepNextStay: 'NEXT ONE STAYS PUT', stepPush: 'ENEMY PUSHED BACK {m}', stepNew: 'A NEW ENEMY APPEARS', stepRoad: 'ROAD BEHIND LOSES {m}', stepCalm: 'NO ENEMY COMING', stepWin: 'YOU REACH THE GATE',
     fireTag: 'FIRE {n}', cardNow: 'NOW', cardNext: 'NEXT', stripTip: 'TOP STRIP = ENEMIES ON THE WAY. ONE TOUCHED BY A BAR ARRIVES THIS STEP.', gapBand: 'ROAD LEFT BEHIND YOU: {n}',
     title: 'POLYWYRM', sub: 'WEIGHT OF THE TAIL', start: 'START', cont: 'CONTINUE', stages: 'STAGES', settings: 'SETTINGS', back: 'BACK', close: 'CLOSE',
     navHint: 'TAP = NEXT   HOLD = SELECT', pressAny: 'PRESS THE BUTTON', soundOff: 'PRESS ANY KEY FOR SOUND',
@@ -1481,7 +1481,7 @@ var STRINGS = {
   },
   ja: {
     /* 두 칸의 글: 윗줄 = 불이 어떻게 되나, 아랫줄 = 그 사이 무슨 일이 생기나 */
-    fireUp: '炎が強くなる {a} → {b}', fireDown: '炎が弱くなる {a} → {b}', fireSame: '炎の強さはそのまま {b}', formula: 'コンボ {r} × しっぽ {l}', fireKill: '前の敵を倒す', fireKills: '敵を{n}体倒す', fireWall: '前の壁を壊す', fireHurt: '相手の体力 {a} → {b}', stepNext: '次の敵が{m}マス近づく', stepStay: '敵は動かない', stepPush: '敵が{m}マス下がる', stepNew: '新しい敵が現れる', stepRoad: '後ろの道が{m}マス崩れる', stepCalm: '近づく敵はいない', stepWin: '門に着く',
+    fireUp: '炎が強くなる {a} → {b}', fireDown: '炎が弱くなる {a} → {b}', fireSame: '炎の強さはそのまま {b}', formula: 'コンボ {r} × しっぽ {l}', fireKill: '前の敵を倒す', fireKills: '敵を{n}体倒す', fireWall: '前の壁を壊す', fireHurt: '相手の体力 {a} → {b}', stepNext: '次の敵が{m}マス近づく', stepStay: '敵は動かない', stepNextStay: '次の敵は動かない', stepPush: '敵が{m}マス下がる', stepNew: '新しい敵が現れる', stepRoad: '後ろの道が{m}マス崩れる', stepCalm: '近づく敵はいない', stepWin: '門に着く',
     fireTag: '炎 {n}', cardNow: '今の札', cardNext: '次の札', stripTip: '上の帯 = これから来る敵。棒が届いた敵は、この一歩で現れる。', gapBand: 'しっぽの後ろの道 {n}マス',
     title: 'POLYWYRM', sub: 'しっぽの重さ', start: 'スタート', cont: 'つづきから', stages: 'ステージ', settings: '設定', back: '戻る', close: '閉じる',
     navHint: 'タップ = 次へ   長押し = 決定', pressAny: 'ボタンを押して開始', soundOff: '音を出すにはキーを押してください',
@@ -1517,7 +1517,7 @@ var STRINGS = {
   },
   zh: {
     /* 두 칸의 글: 윗줄 = 불이 어떻게 되나, 아랫줄 = 그 사이 무슨 일이 생기나 */
-    fireUp: '火焰变强 {a} → {b}', fireDown: '火焰变弱 {a} → {b}', fireSame: '火焰强度不变 {b}', formula: '连击 {r} × 尾巴 {l}', fireKill: '打倒前面的敌人', fireKills: '打倒{n}个敌人', fireWall: '打碎前面的墙', fireHurt: '对方体力 {a} → {b}', stepNext: '下一个敌人走近{m}格', stepStay: '敌人原地不动', stepPush: '敌人后退{m}格', stepNew: '新敌人出现', stepRoad: '身后的路塌{m}格', stepCalm: '没有敌人靠近', stepWin: '到达大门',
+    fireUp: '火焰变强 {a} → {b}', fireDown: '火焰变弱 {a} → {b}', fireSame: '火焰强度不变 {b}', formula: '连击 {r} × 尾巴 {l}', fireKill: '打倒前面的敌人', fireKills: '打倒{n}个敌人', fireWall: '打碎前面的墙', fireHurt: '对方体力 {a} → {b}', stepNext: '下一个敌人走近{m}格', stepStay: '敌人原地不动', stepNextStay: '下一个敌人不动', stepPush: '敌人后退{m}格', stepNew: '新敌人出现', stepRoad: '身后的路塌{m}格', stepCalm: '没有敌人靠近', stepWin: '到达大门',
     fireTag: '火焰 {n}', cardNow: '当前', cardNext: '之后', stripTip: '上方横条 = 即将出现的敌人。被色条碰到的，这一步就会出现。', gapBand: '尾巴后面的路 {n}格',
     title: 'POLYWYRM', sub: '尾巴的重量', start: '开始', cont: '继续', stages: '关卡', settings: '设置', back: '返回', close: '关闭',
     navHint: '点按 = 下一个   长按 = 确定', pressAny: '按下按钮开始', soundOff: '按任意键开启声音',
@@ -2264,7 +2264,7 @@ const View = (function () {
     const e = S.en.find(q => q.id === H[0].id); return p.kill > 1 ? ['fireKills', { n: p.kill }, 'good'] : p.kill ? [e.k === 'block' ? 'fireWall' : 'fireKill', null, 'good'] : ['fireHurt', { a: e.hp, b: e.hp - H[0].d }, 'fire1'];
   }
   function cost(S, p) {
-    if (p.win) return ['stepWin', null, 'good']; const f = p.foe; if (f) return f.n > 0 ? [p.kill ? 'stepNext' : 'stepFoe', { m: f.n }] : f.n < 0 ? ['stepPush', { m: -f.n }] : ['stepStay'];
+    if (p.win) return ['stepWin', null, 'good']; const f = p.foe; if (f) return f.n > 0 ? [p.kill ? 'stepNext' : 'stepFoe', { m: f.n }] : f.n < 0 ? ['stepPush', { m: -f.n }] : [p.kill ? 'stepNextStay' : 'stepStay'];
     if (p.S.en.some(e => Sim.KIND[e.k].every)) return ['stepNew']; return p.c > S.c && p.c > 0 ? ['stepRoad', { m: p.c - S.c }] : ['stepCalm'];
   }
   function hud() {
