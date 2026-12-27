@@ -2231,7 +2231,7 @@ const View = (function () {
     B('dragon', () => { const x = Math.round(V.h * 16); for (let i = 0; i < V.segs.length; i++) V.segs[i].x = x - 16 * (i + 1); dr.x = x; dr.segs = V.segs; dr.runN = Stage.on ? 0 : Sim.run(S.tail).r; dr.mouth = Math.max(V.mouth, Input.charge() * .5); dr.charge = Game.charging() ? Input.charge() : 0; dr.mode = V.mode; dr.p = V.mode === 'idle' ? 0 : V.mp; dr.t = env.t; Art.dragon(g, dr); });
     B('fx world', () => Vfx.draw(g, 'world', env));
     B('numbers', () => {
-      for (const e of V.en) if (e.hp > 0 && e.a > .5) BT(String(e.hp), e.x * 16 + 8, F - Stage.HT[e.k] - 9, { size: 1, align: 'c', color: 'paper', shadow: 'ink' });
+      for (const e of V.en) if (e.hp > 0 && e.a > .5) health(e, F - Stage.HT[e.k] - 9);
       if (!Stage.on && !S.over) { const r = Sim.shots(S.tail)[0]; if (r) api.T(fmt(t_('fireTag'), { n: r.p }), (S.h - S.tail.length + r.r / 2) * 16 - cam, 103, { size: 1, align: 'c', color: r.p ? 'fire1' : 'dim', shadow: 'ink' }, 'fireTag'); }   /* 지금 꾹 누르면 나갈 불 하나만 */
       for (const p of Stage.pops) BT(p.s, p.x, p.y - Math.round(8 * EASE(FX.ease.pop)(Math.min(1, p.t * 2.5))), { size: 1, align: 'c', color: p.c, shadow: 'ink', alpha: p.t > .7 ? (1 - p.t) / .3 : 1 });
       if (idle && P && P[1].clang) { const e = V.en.find(q => q.id === P[1].clang); if (e) api.T(t_('clangTag'), e.x * 16 + 8 - cam, F - Stage.HT[e.k] - 21, { size: 1, align: 'c', color: 'danger', shadow: 'ink' }, 'clangTag'); }   /* 지금 뿜으면 튕길 적 */
@@ -2240,6 +2240,15 @@ const View = (function () {
     if (idle && P) safe(g, 'dist', () => dist(S, cam));
     const gp = S.st.crumble[0] && idle ? Sim.gap(S) : 9; if (gp <= 3) { const x = clamp((S.h - S.tail.length) * 16 + 8 - cam, 36, 444); safe(g, 'gap plate', () => Art.panel(g, Math.round(x) - 32, 157, 64, 15, 'dark')); api.TB(fmt(t_('gapLeft'), { n: gp }), Math.round(x) - 30, 159, 60, 11, { size: 1, lines: 1, align: 'c', color: gp <= 1 ? 'danger' : 'paper' }, 'gapLeft'); }
     safe(g, 'edge', () => edge(cam));
+  }
+  /* 적의 남은 체력: 하트(7x6) + 숫자를 한 덩어리로 적 가운데에. 하트는 체력에만 쓴다 (칸 수 표와 헷갈리지 않게) */
+  const HEART = [[1, 2], [4, 2], [0, 7, 1], [0, 7, 2], [1, 5, 3], [2, 3, 4], [3, 1, 5]];
+  function health(e, y) {
+    const s = String(e.hp), w = Font.measure(s, { size: 1, lang: api.lang }).w, x = Math.round(e.x * 16 + 8 - (w + 8) / 2);
+    for (let k = 0; k < 2; k++) { g.fillStyle = C(k ? 'danger' : 'ink'); for (const r of HEART) { const u = x + r[0], v = y + (r[2] || 0); if (k) g.fillRect(u, v, r[1], 1); else g.fillRect(u - 1, v - 1, r[1] + 2, 3); } }
+    g.fillStyle = C('paper'); g.fillRect(x + 1, y + 1, 1, 1);
+    if (api.rec) api.rec.push({ s: '', key: 'hpHeart', x: x, y: y, w: 7, h: 6, box: false, tw: 7, th: 6, size: 1, lines: [''], align: 'l', board: true, layer: layerNo });
+    put(g, 1, { s: s, x: x + 8, y: y, o: { size: 1, color: 'paper', shadow: 'ink' }, key: 'hp', layer: layerNo });
   }
   /* 용과 맨 앞 적 사이의 칸 수. 띠의 글은 경고가 뜨면 밀려나므로 그 사이에 늘 적는다. 틈이 좁으면 둘의 머리 위로 올린다. 화면 밖 적은 가장자리 표가 말한다 */
   function dist(S, cam) {
